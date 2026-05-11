@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>IMPOSTOR CLOUD PRO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>IMPOSTOR</h1>
+
+    <div id="setup" class="setup-box">
+        <div class="input-group">
+            <span>GRACZE</span>
+            <select id="pCount" onchange="generateNameInputs()">
+                <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+                <option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+            </select>
+        </div>
+        
+        <div id="namesList"></div>
+
+        <span class="advanced-trigger" id="advOpen" onclick="toggleAdvanced(true)">
+            USTAWIENIA ZAAWANSOWANE ▼
+        </span>
+
+        <div id="advancedMenu" style="display:none;">
+            <span class="advanced-trigger" onclick="toggleAdvanced(false)" style="margin-bottom: 15px;">
+                ZWIŃ USTAWIENIA ▲
+            </span>
+
+            <div class="input-group">
+                <span>IMPOSTORZY</span>
+                <select id="iCount">
+                    <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                </select>
+                <label class="check-group"><input type="checkbox" id="randImp" onchange="toggleImpSelect()"> LOSOWO</label>
+            </div>
+
+            <p class="section-label">KATEGORIE:</p>
+            <div id="catList">Ładowanie kategorii...</div>
+
+            <p class="section-label">WŁASNE HASŁA (WKLEJ TEKST):</p>
+            <textarea id="customText" placeholder="Kategoria,Hasło,Podpowiedź (linia po linii)"></textarea>
+            <p style="font-size: 0.6rem; color: #666; margin-bottom: 10px;">Format: Kategoria,Hasło,Podpowiedź</p>
+
+            <hr style="border:0; border-top:1px dashed #333; margin:15px 0;">
+            <label class="check-group"><input type="checkbox" id="showCat" checked> KATEGORIA DLA IMPOSTORA</label>
+            <label class="check-group"><input type="checkbox" id="showHint" checked> PODPOWIEDŹ DLA IMPOSTORA</label>
+        </div>
+        
+        <button class="btn-main" onclick="initGame()">GENERUJ RUNDĘ</button>
+    </div>
+
+    <div id="gameGrid" class="grid"></div>
+
+    <div id="controls" class="controls-container" style="display:none;">
+        
+        <button id="nextRoundBtn" class="btn-main btn-next" onclick="initGame()">
+            NASTĘPNA RUNDA
+        </button>
+
+        <div id="voteSection" class="vote-box">
+            <button id="skipBtn" class="btn-skip" onclick="voteSkip()">
+                💩 SŁABE HASŁO (0)
+            </button>
+            <p class="vote-hint">Jeśli >50% zagłosuje, zmieniamy hasło</p>
+        </div>
+
+        <button id="finishBtn" class="btn-finish" onclick="location.reload()">
+            ZAKOŃCZ GRĘ I WRÓĆ DO MENU
+        </button>
+        
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
